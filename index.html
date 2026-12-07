@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de Perfumes — Prévia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <strong>Nome da loja</strong>
+      <small>Catálogo de perfumes</small>
+    </div>
+    <nav>
+      <button type="button" data-view="catalog">Ver catálogo</button>
+      <button type="button" data-view="admin">Painel administrativo</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="catalog-view">
+      <h1>Perfumes disponíveis</h1>
+      <p>Escolha um perfume e fale conosco pelo WhatsApp.</p>
+      <label class="search-label">
+        Buscar perfume
+        <input id="search" type="search" placeholder="Ex.: floral, masculino, marca...">
+      </label>
+      <div id="catalog" class="catalog"></div>
+      <p id="empty-catalog" hidden>Nenhum perfume encontrado.</p>
+    </section>
+
+    <section id="admin-login" hidden>
+      <h1>Entrar no painel</h1>
+      <p>Na versão final, somente a administradora terá acesso.</p>
+      <form id="login-form" class="panel small-panel">
+        <label>Senha <input id="password" type="password" required></label>
+        <button type="submit">Entrar</button>
+        <small>Para testar esta prévia, use a senha: <strong>demo</strong></small>
+      </form>
+    </section>
+
+    <section id="admin-view" hidden>
+      <div class="title-row">
+        <div>
+          <h1>Painel administrativo</h1>
+          <p>Cadastre, edite ou remova perfumes.</p>
+        </div>
+        <button id="logout" type="button">Sair</button>
+      </div>
+
+      <form id="product-form" class="panel">
+        <h2 id="form-title">Adicionar perfume</h2>
+        <input id="product-id" type="hidden">
+        <div class="form-grid">
+          <label>Nome do perfume <input id="name" required></label>
+          <label>Marca <input id="brand" required></label>
+          <label>Preço <input id="price" placeholder="Ex.: R$ 189,90" required></label>
+          <label>Categoria
+            <select id="category">
+              <option>Feminino</option>
+              <option>Masculino</option>
+              <option>Unissex</option>
+            </select>
+          </label>
+          <label class="full">Descrição <textarea id="description" rows="3"></textarea></label>
+          <label class="full">Foto do perfume <input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+        <div id="image-status" class="image-status" hidden></div>
+        <img id="image-preview" class="image-preview" alt="Prévia da imagem" hidden>
+        <label class="check"><input id="available" type="checkbox" checked> Disponível para consulta</label>
+        <div class="actions">
+          <button type="submit">Salvar perfume</button>
+          <button id="cancel-edit" type="button" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <section class="panel">
+        <h2>Perfumes cadastrados</h2>
+        <div id="admin-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>Prévia simples para demonstração — os dados deste exemplo ficam somente neste navegador.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
