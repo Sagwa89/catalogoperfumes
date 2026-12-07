@@ -59,12 +59,12 @@ function renderCatalog() {
   const list = products.filter(p => [p.name, p.brand, p.category, p.description].join(" ").toLowerCase().includes(term));
   document.querySelector("#catalog").innerHTML = list.map(p => `
     <article class="card ${p.available ? "" : "unavailable"}">
-      ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.name)}">` : `<div class="placeholder">Foto do perfume</div>`}
+      ${p.image ? `<img src="${p.image}" alt="${escapeHtml(p.name)}">` : `<div class="placeholder"><span aria-hidden="true">📷</span><br>Foto do perfume</div>`}
       <h2>${escapeHtml(p.name)}</h2>
       <p>${escapeHtml(p.brand)} · ${escapeHtml(p.category)}</p>
       <p>${escapeHtml(p.description)}</p>
       <strong>${escapeHtml(p.price)}</strong><br>
-      ${p.available ? `<a class="whatsapp" href="https://wa.me/5500000000000?text=${encodeURIComponent(`Olá! Tenho interesse no perfume ${p.name}.`)}" target="_blank" rel="noreferrer">Consultar no WhatsApp</a>` : `<p><strong>Indisponível</strong></p>`}
+      ${p.available ? `<p class="status"><span aria-hidden="true">🟢</span> Disponível</p><a class="whatsapp" href="https://wa.me/5500000000000?text=${encodeURIComponent(`Olá! Tenho interesse no perfume ${p.name}.`)}" target="_blank" rel="noreferrer"><span aria-hidden="true">💬</span> Consultar no WhatsApp</a>` : `<p class="status"><span aria-hidden="true">🔴</span> Indisponível</p>`}
     </article>`).join("");
   document.querySelector("#empty-catalog").hidden = list.length > 0;
 }
@@ -72,8 +72,8 @@ function renderCatalog() {
 function renderAdmin() {
   document.querySelector("#admin-list").innerHTML = products.map(p => `
     <div class="admin-item">
-      <div><strong>${escapeHtml(p.name)}</strong><br><small>${escapeHtml(p.price)} · ${p.available ? "Disponível" : "Indisponível"}</small></div>
-      <div><button type="button" onclick="editProduct('${p.id}')">Editar</button><button type="button" onclick="removeProduct('${p.id}')">Excluir</button></div>
+      <div><strong>${escapeHtml(p.name)}</strong><br><small>${escapeHtml(p.price)} · ${p.available ? "🟢 Disponível" : "🔴 Indisponível"}</small></div>
+      <div><button type="button" onclick="editProduct('${p.id}')"><span aria-hidden="true">✏️</span> Editar</button><button type="button" onclick="removeProduct('${p.id}')"><span aria-hidden="true">🗑️</span> Excluir</button></div>
     </div>`).join("") || "<p>Nenhum perfume cadastrado.</p>";
 }
 
@@ -142,7 +142,7 @@ window.editProduct = id => {
   pendingImage = p.image;
   const preview = document.querySelector("#image-preview");
   preview.src = p.image; preview.hidden = !p.image;
-  document.querySelector("#form-title").textContent = "Editar perfume";
+  document.querySelector("#form-title").innerHTML = '<span aria-hidden="true">✏️</span> Editar perfume';
   document.querySelector("#cancel-edit").hidden = false;
   form.scrollIntoView({ behavior: "smooth" });
 };
@@ -157,7 +157,7 @@ function resetForm() {
   form.reset();
   document.querySelector("#product-id").value = "";
   document.querySelector("#available").checked = true;
-  document.querySelector("#form-title").textContent = "Adicionar perfume";
+  document.querySelector("#form-title").innerHTML = '<span aria-hidden="true">➕</span> Adicionar perfume';
   document.querySelector("#cancel-edit").hidden = true;
   document.querySelector("#image-preview").hidden = true;
   document.querySelector("#image-status").hidden = true;
